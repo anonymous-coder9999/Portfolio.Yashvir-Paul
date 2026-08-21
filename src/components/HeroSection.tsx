@@ -58,66 +58,120 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Hero Title & Bio */}
-        <div className="space-y-6 max-w-4xl">
-          <div className="space-y-2">
-            <div className="text-xs font-mono uppercase tracking-widest opacity-50">
-              Yashvir Paul // Engineering & Product Design
+        {/* Hero Main Content + Portrait Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          {/* Left Column: Heading, Bio, Actions */}
+          <div className="lg:col-span-8 xl:col-span-9 space-y-6">
+            <div className="space-y-2">
+              <div className="text-xs font-mono uppercase tracking-widest opacity-50">
+                Yashvir Paul // Engineering & Product Design
+              </div>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[1.1]">
+                Architecting High-Speed Web, Autonomous AI & Clean Interfaces.
+              </h1>
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[1.1]">
-              Architecting High-Speed Web, Autonomous AI & Clean Interfaces.
-            </h1>
+
+            <p className={`text-sm sm:text-base leading-relaxed max-w-3xl opacity-80 ${
+              isDark ? 'text-[#c0c0c0]' : 'text-slate-700'
+            }`}>
+              Founder & Full-Stack Engineer with <strong className="text-white bg-black px-1 border border-[#333333]">over 3 years of experience</strong>. Founder of <strong className="text-white bg-black px-1 border border-[#333333]">GROW BUISNESS</strong>, <strong className="text-white bg-black px-1 border border-[#333333]">StantUp</strong>, and <strong className="text-white bg-black px-1 border border-[#333333]">Fluid</strong>. Delivering scalable full-stack web applications, automated LLM agent systems, mathematical UI/UX design systems, and real-time business telemetry.
+            </p>
+
+            {/* Primary Action Button Cluster */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* Direct WhatsApp Call to Action */}
+              <a
+                id="hero-whatsapp-btn"
+                href={profileData.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-mono font-bold uppercase tracking-widest bg-emerald-500 hover:bg-emerald-400 text-black transition-colors"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Chat on WhatsApp (+91 9394389413)</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+
+              {/* View Startups / Ventures Button */}
+              <a
+                id="hero-startups-btn"
+                href="#startups"
+                className={`inline-flex items-center gap-2 px-4 py-3 text-xs font-mono uppercase tracking-widest border transition-colors ${
+                  isDark
+                    ? 'border-[#333333] bg-[#111111] text-white hover:bg-[#1a1a1a] hover:border-white'
+                    : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100 hover:border-black'
+                }`}
+              >
+                <FolderGit2 className="w-4 h-4 opacity-70" />
+                <span>Explore Ventures</span>
+              </a>
+
+              {/* Resume Viewer Button */}
+              <button
+                id="hero-resume-btn"
+                onClick={onOpenResumeModal}
+                className={`inline-flex items-center gap-2 px-4 py-3 text-xs font-mono uppercase tracking-widest border transition-colors ${
+                  isDark
+                    ? 'border-[#333333] bg-[#111111] text-white hover:bg-[#1a1a1a]'
+                    : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100'
+                }`}
+              >
+                <FileText className="w-4 h-4 opacity-70" />
+                <span>View Resume</span>
+              </button>
+            </div>
           </div>
 
-          <p className={`text-sm sm:text-base leading-relaxed max-w-3xl opacity-80 ${
-            isDark ? 'text-[#c0c0c0]' : 'text-slate-700'
-          }`}>
-            Founder & Full-Stack Engineer with <strong className="text-white bg-black px-1 border border-[#333333]">over 3 years of experience</strong>. Founder of <strong className="text-white bg-black px-1 border border-[#333333]">GROW BUISNESS</strong>, <strong className="text-white bg-black px-1 border border-[#333333]">StantUp</strong>, and <strong className="text-white bg-black px-1 border border-[#333333]">Fluid</strong>. Delivering scalable full-stack web applications, automated LLM agent systems, mathematical UI/UX design systems, and real-time business telemetry.
-          </p>
-        </div>
+          {/* Right Column: Founder Picture Card (Compact, Head to Chest) */}
+          <div className="lg:col-span-4 xl:col-span-3 flex justify-center lg:justify-end">
+            <div
+              id="hero-portrait-card"
+              className={`relative group p-2.5 border transition-all duration-300 max-w-[210px] sm:max-w-[230px] w-full ${
+                isDark
+                  ? 'border-[#2a2a2a] bg-[#0d0d0d] shadow-[0_0_20px_rgba(0,0,0,0.8)] hover:border-emerald-500/50'
+                  : 'border-slate-300 bg-white shadow-md hover:border-emerald-600/50'
+              }`}
+            >
+              {/* Technical Frame Header */}
+              <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#222222] text-[10px] font-mono opacity-70">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>FOUNDER</span>
+                </span>
+                <span className="text-emerald-400 font-bold">YP-01</span>
+              </div>
 
-        {/* Primary Action Button Cluster */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          {/* Direct WhatsApp Call to Action */}
-          <a
-            id="hero-whatsapp-btn"
-            href={profileData.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 text-xs font-mono font-bold uppercase tracking-widest bg-emerald-500 hover:bg-emerald-400 text-black transition-colors"
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span>Chat on WhatsApp (+91 9394389413)</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+              {/* Image Container (Head-to-Chest crop) */}
+              <div className="relative aspect-square overflow-hidden bg-black border border-[#222222]">
+                <img
+                  src={profileData.avatarUrl}
+                  alt={profileData.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                
+                {/* Subtle dark gradient overlay at bottom */}
+                <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
+                
+                <div className="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-[9px] font-mono text-white/90">
+                  <span className="bg-black/80 px-1 py-0.5 border border-white/10 font-bold">
+                    Yashvir
+                  </span>
+                  <span className="bg-emerald-950/80 text-emerald-300 px-1 py-0.5 border border-emerald-500/30">
+                    3+ Yrs
+                  </span>
+                </div>
+              </div>
 
-          {/* View Startups / Ventures Button */}
-          <a
-            id="hero-startups-btn"
-            href="#startups"
-            className={`inline-flex items-center gap-2 px-4 py-3 text-xs font-mono uppercase tracking-widest border transition-colors ${
-              isDark
-                ? 'border-[#333333] bg-[#111111] text-white hover:bg-[#1a1a1a] hover:border-white'
-                : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100 hover:border-black'
-            }`}
-          >
-            <FolderGit2 className="w-4 h-4 opacity-70" />
-            <span>Explore Ventures</span>
-          </a>
+              {/* Technical Metadata Footer */}
+              <div className="pt-2 mt-0.5 flex items-center justify-between text-[9px] font-mono opacity-60">
+                <span>SILCHAR / REMOTE</span>
+                <span className="text-emerald-400">ACTIVE</span>
+              </div>
+            </div>
+          </div>
 
-          {/* Resume Viewer Button */}
-          <button
-            id="hero-resume-btn"
-            onClick={onOpenResumeModal}
-            className={`inline-flex items-center gap-2 px-4 py-3 text-xs font-mono uppercase tracking-widest border transition-colors ${
-              isDark
-                ? 'border-[#333333] bg-[#111111] text-white hover:bg-[#1a1a1a]'
-                : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100'
-            }`}
-          >
-            <FileText className="w-4 h-4 opacity-70" />
-            <span>View Resume</span>
-          </button>
         </div>
 
         {/* 4 Pillars Bento Grid Preview */}

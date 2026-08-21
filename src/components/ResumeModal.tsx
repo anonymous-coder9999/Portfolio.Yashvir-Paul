@@ -63,24 +63,36 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
         </div>
 
         {/* Resume Header */}
-        <div className="space-y-3 border-b border-[#222222] pb-6">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight">
-              {profileData.name}
-            </h1>
-            <div className="text-xs font-mono text-emerald-400 font-bold">
-              Full-Stack Web • AI Automations • UI Systems • Data
+        <div className="space-y-4 border-b border-[#222222] pb-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <img
+                src={profileData.avatarUrl}
+                alt={profileData.name}
+                referrerPolicy="no-referrer"
+                className="w-14 h-14 object-cover border border-[#444444]"
+              />
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight">
+                  {profileData.name}
+                </h1>
+                <div className="text-xs font-mono text-emerald-400 font-bold mt-0.5">
+                  Full-Stack Web • AI Automations • UI Systems • Data
+                </div>
+                <div className="text-[11px] font-mono opacity-60 mt-0.5">
+                  Founder of GROW BUISNESS, StantUp & Fluid
+                </div>
+              </div>
+            </div>
+
+            <div className="text-left sm:text-right text-xs font-mono opacity-70 space-y-1">
+              <div>📍 {profileData.location}</div>
+              <div>📱 +91 9394389413</div>
+              <div>✉️ {profileData.email}</div>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-4 text-xs font-mono opacity-70">
-            <span>📍 {profileData.location}</span>
-            <span>📱 +91 9394389413</span>
-            <span>✉️ {profileData.email}</span>
-            <span>🔗 github.com/yashvirpaul</span>
-          </div>
-
-          <p className="text-xs leading-relaxed opacity-80 pt-2">
+          <p className="text-xs leading-relaxed opacity-80 pt-1">
             {profileData.bio}
           </p>
         </div>

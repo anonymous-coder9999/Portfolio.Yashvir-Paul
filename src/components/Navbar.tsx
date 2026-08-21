@@ -61,14 +61,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             href="#"
             className="flex items-center gap-3 group focus:outline-none"
           >
-            <div
-              className={`w-7 h-7 flex items-center justify-center font-mono font-bold text-xs tracking-tighter transition-colors ${
-                isDark
-                  ? 'bg-white text-black group-hover:bg-slate-200'
-                  : 'bg-black text-white group-hover:bg-slate-800'
-              }`}
-            >
-              YP
+            <div className="relative">
+              <img
+                src={profileData.avatarUrl}
+                alt={profileData.name}
+                referrerPolicy="no-referrer"
+                className="w-8 h-8 rounded-full object-cover object-top border border-[#444444] group-hover:border-emerald-400 transition-colors"
+              />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-black" />
             </div>
             <div className="flex flex-col text-left">
               <span

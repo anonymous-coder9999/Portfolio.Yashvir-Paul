@@ -6,9 +6,11 @@ import {
   GitHubStats,
   BlogPost,
 } from '../types';
+import yashvirAvatar from '../assets/images/yashvir_photo.jpg';
 
 export const profileData = {
   name: 'Yashvir Paul',
+  avatarUrl: yashvirAvatar,
   roles: [
     'Web Developer',
     'UI/UX Designer',
